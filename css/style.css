@@ -923,3 +923,135 @@ footer.ft { padding-top: 44px; }
   .cta { padding: 20px 16px; }
   footer.ft { padding-top: 30px; }
 }
+
+
+/* v42: mobile service cards — icon above title, no overlap or vertical clipping */
+@media (max-width: 700px) {
+  #layanan .cards {
+    align-items: stretch !important;
+  }
+  #layanan .cards > .card {
+    position: relative !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    min-height: 112px !important;
+    height: auto !important;
+    padding: 52px 16px 16px !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+  #layanan .cards > .card > svg {
+    position: absolute !important;
+    left: 16px !important;
+    top: 14px !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+  #layanan .cards > .card > h3,
+  #layanan .cards > .card:not(.on) > h3 {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    rotate: none !important;
+    transform: none !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+  }
+  #layanan .cards > .card:after {
+    top: 14px !important;
+    right: 14px !important;
+  }
+  #layanan .cards > .card.on {
+    min-height: 220px !important;
+    padding: 52px 16px 18px !important;
+  }
+  #layanan .cards > .card.dark {
+    min-height: 112px !important;
+    padding: 18px 16px !important;
+    justify-content: center !important;
+  }
+  #layanan .cards > .card.dark > h3 {
+    margin: 0 !important;
+  }
+}
+
+/* v42 footer map */
+.ft .footer-map {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ft .footer-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ft .footer-address {
+  display: block;
+  color: #cdd4e8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+.ft .footer-map-link {
+  display: inline-block !important;
+  margin-top: 8px;
+  color: #f5a300 !important;
+  font-weight: 700;
+}
+@media(max-width:700px) {
+  .ft .footer-map { height: 170px; }
+}
+
+
+/* v43: surgical fix for the Event Organizer card heading only.
+   Keep the original card design; prevent vertical writing and clipping on mobile. */
+@media screen and (max-width: 980px) {
+  #layanan .cards > .card:nth-child(5) {
+    min-width: 0 !important;
+    min-height: 112px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  #layanan .cards > .card:nth-child(5) > h3,
+  #layanan .cards > .card:nth-child(5):not(.on) > h3 {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    rotate: 0deg !important;
+    transform: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+}
