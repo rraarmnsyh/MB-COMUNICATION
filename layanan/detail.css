@@ -107,3 +107,34 @@ img {
   height: auto;
 }
 /* === END OVERRIDE === */
+
+/* Skala proporsional untuk seluruh halaman detail layanan */
+html { font-size: 15px; }
+body { font-size: 14.5px; line-height: 1.55; }
+.w { max-width: 1080px; padding-inline: 22px; }
+nav { padding-block: 12px; font-size: 13.5px; gap: 10px; }
+.logo img { height: 32px; }
+header { padding-block: 54px; }
+header .w { gap: 38px; }
+h1 { font-size: clamp(30px, 4vw, 46px); }
+header p { font-size: 16px; margin: 14px 0 22px; }
+header img { border-radius: 16px; padding: 12px; }
+h2 { font-size: 26px; }
+main>h2 { margin: 48px 0 18px; }
+li { padding: 19px; }
+li h3 { font-size: 16px; }
+li p { font-size: 13.5px; }
+.band { padding: 105px 0 130px; }
+.band h2 { font-size: clamp(27px, 3.5vw, 38px); }
+.band li.feat { min-height: 290px; }
+.band .feat h3 { font-size: 24px; }
+section { padding: 30px; margin-top: 52px; }
+@media(max-width:860px) { header { padding-block: 38px; } }
+@media(max-width:640px) {
+  .w { padding-inline: 16px; }
+  header { padding-block: 28px; }
+  header .w { gap: 18px; }
+  .band { padding: 64px 0 80px; }
+  main>h2 { margin: 26px 0 12px; }
+  section { padding: 20px; margin-top: 28px; }
+}
