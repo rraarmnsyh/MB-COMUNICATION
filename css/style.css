@@ -610,6 +610,7 @@ header nav:after{content:'';flex:none;height:56px;margin:auto -26px 0;background
 .sw-dots{display:flex;gap:6px}.sw-dots i{width:8px;height:8px;border-radius:8px;background:#0b1e3d33;transition:width .3s,background .3s}.sw-dots i.on{width:24px;background:#f5a300}
 }
 @keyframes pop{from{scale:.4;opacity:0}to{scale:1;opacity:1}}
+<<<<<<< HEAD
 
 /* v35: hero desktop lebih ringkas, pas satu layar */
 @media(min-width:981px){
@@ -630,3 +631,5 @@ header .wrap{height:56px;max-width:1120px}.logo{font-size:15px;gap:10px}.logo im
 .press{padding-block:9px;margin-bottom:6px;gap:20px}.press small{font-size:11px}.press>div{font-size:13px}
 .foot{font-size:12px;padding-bottom:6px}.foot a:after{height:14px}
 }
+=======
+>>>>>>> c478f094638b3d991d7b3ba86bd0e3fb0d9c0273
