@@ -630,3 +630,6 @@ header .wrap{height:56px;max-width:1120px}.logo{font-size:15px;gap:10px}.logo im
 .press{padding-block:9px;margin-bottom:6px;gap:20px}.press small{font-size:11px}.press>div{font-size:13px}
 .foot{font-size:12px;padding-bottom:6px}.foot a:after{height:14px}
 }
+
+/* v37: teks footer lebih terbaca */
+.ft p{color:#cdd4e8}
