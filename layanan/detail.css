@@ -178,3 +178,43 @@ section { padding: 28px; margin-top: 44px; }
   section { padding: 18px; margin-top: 26px; }
 }
 /* === END DETAIL RESPONSIVE SCALE === */
+
+/* === SERVICE DETAIL COMPACT PASS 2: same design, smaller scale === */
+html { font-size: 14px; }
+body { font-size: 14px; line-height: 1.5; }
+.w { width: min(100% - 56px, 1040px); max-width: 1040px; }
+nav { padding-block: 10px; gap: 14px; font-size: 13px; }
+.logo img { height: 30px; }
+header { padding-block: clamp(36px, 4.5vw, 58px); }
+header .w { gap: clamp(22px, 3vw, 38px); }
+h1 { font-size: clamp(30px, 3.5vw, 42px); }
+header p { font-size: 14.5px; margin: 12px 0 18px; }
+.band { padding: 82px 0 96px; }
+.band h2 { font-size: clamp(25px, 2.8vw, 34px); }
+.band li { padding: 16px; }
+.band li h3 { font-size: 16px; }
+.band li p { font-size: 13px; }
+.band li.feat { min-height: 250px; }
+.band .feat h3 { font-size: 21px; }
+section { padding: 22px; margin-top: 34px; }
+@media (max-width: 860px) {
+ .w { width: calc(100% - 40px); }
+ header { padding-block: 34px; }
+ .band { padding-block: 66px 76px; }
+}
+@media (max-width: 640px) {
+ html { font-size: 14px; }
+ body { font-size: 13.5px; }
+ .w { width: calc(100% - 32px); }
+ nav.w { width: calc(100% - 24px); gap: 7px; }
+ nav>a:last-child { min-height: 36px; padding-inline: 11px; font-size: 11.5px; }
+ header { padding-block: 24px; }
+ header .w { gap: 16px; }
+ h1 { font-size: clamp(26px, 7vw, 32px); }
+ header p { font-size: 13.5px; }
+ .band { padding: 54px 0 64px; }
+ .band h2 { font-size: 22px; }
+ main>.w>h2 { margin: 20px 0 10px; font-size: 21px; }
+ section { padding: 15px; margin-top: 20px; }
+}
+/* === END SERVICE DETAIL COMPACT PASS 2 === */
