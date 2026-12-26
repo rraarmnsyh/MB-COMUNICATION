@@ -138,3 +138,43 @@ section { padding: 30px; margin-top: 52px; }
   main>h2 { margin: 26px 0 12px; }
   section { padding: 20px; margin-top: 28px; }
 }
+
+/* === DETAIL PAGES: PROPORTIONAL DESKTOP AND MOBILE === */
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body { font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+.w { width: min(100% - 48px, 1120px); max-width: 1120px; padding-inline: 0; margin-inline: auto; }
+nav { padding-block: 12px; gap: 16px; font-size: 14px; }
+.logo img { height: 34px; }
+header { padding-block: clamp(48px, 6vw, 76px); }
+header .w { gap: clamp(28px, 4vw, 52px); }
+h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.12; }
+header p { font-size: 16px; }
+.band { padding: 110px 0 130px; }
+.band h2 { font-size: clamp(28px, 3.2vw, 38px); }
+.band li { padding: 20px; }
+.band li h3 { font-size: 17px; }
+.band li p { font-size: 14px; }
+.band li.feat { min-height: 300px; }
+section { padding: 28px; margin-top: 44px; }
+@media (max-width: 860px) {
+  .w { width: calc(100% - 40px); }
+  header { padding-block: 42px; }
+  header .w { gap: 24px; }
+  .band { padding-block: 80px 90px; }
+}
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+  body { font-size: 14.5px; }
+  .w { width: calc(100% - 32px); }
+  nav.w { width: calc(100% - 24px); gap: 8px; }
+  nav>a:last-child { min-height: 40px; padding-inline: 13px; font-size: 12.5px; }
+  header { padding-block: 30px; }
+  header .w { gap: 20px; }
+  h1 { font-size: clamp(28px, 8vw, 36px); }
+  header p { font-size: 14.5px; }
+  .band { padding: 66px 0 78px; }
+  .band h2 { font-size: 24px; }
+  main>.w>h2 { margin: 24px 0 12px; font-size: 23px; }
+  section { padding: 18px; margin-top: 26px; }
+}
+/* === END DETAIL RESPONSIVE SCALE === */

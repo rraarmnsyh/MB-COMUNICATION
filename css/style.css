@@ -923,3 +923,129 @@ footer.ft { padding-top: 44px; }
   .cta { padding: 20px 16px; }
   footer.ft { padding-top: 30px; }
 }
+
+/* === MB COMMUNICATION FINAL RESPONSIVE SCALE: 2026-12 === */
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body { font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+.wrap, #porto .wrap, header .wrap,
+#porto .wrap,#tentang .wrap,#alur .wrap,#insight .wrap,#faq .wrap,#paket .wrap,#kontak .wrap {
+  width: min(100% - 48px, 1160px); max-width: 1160px; padding-inline: 0; margin-inline: auto;
+}
+header .wrap { min-height: 68px; }
+.logo { font-size: 17px; }
+.logo img { height: 36px; }
+header nav { gap: clamp(14px, 1.6vw, 22px); font-size: 14px; }
+.btn { font-size: 14px; padding: 10px 20px; }
+section { padding-block: clamp(48px, 5vw, 68px); }
+.top3 { min-height: min(760px, calc(100svh - 68px)); padding-block: 34px; }
+.top3 .wrap:first-of-type { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(24px,4vw,52px); }
+.copy h1 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.08; }
+.copy p, .intro p { font-size: 16px; }
+#scene { height: clamp(320px, 38vw, 440px); }
+#logo3d { width: min(360px, 68%); }
+.hero { padding-block: 48px 40px; }
+.intro h1 { font-size: clamp(36px, 4vw, 54px); line-height: 1.12; }
+#stage { zoom: 1 !important; height: clamp(300px, 31vw, 380px); margin-top: 24px; }
+.hint { font-size: 12px; }
+#layanan .cards { height: clamp(340px, 34vw, 420px); gap: 12px; }
+#layanan .card { padding: clamp(16px, 1.6vw, 24px); }
+#layanan .card h3 { font-size: clamp(16px, 1.35vw, 19px); }
+#porto { margin-top: -48px; padding: 96px 0 68px; }
+.b-head h2 { font-size: clamp(34px, 4vw, 48px); }
+.bids { grid-auto-rows: clamp(230px, 21vw, 280px); gap: 14px; }
+.b-pr { grid-row: span 2; }
+.b-pr .b-art { min-height: 0; }
+.b-pr h3 { font-size: clamp(24px, 2.3vw, 32px); }
+.b-txt { padding: 0 22px 20px; }
+.b-txt h3 { font-size: clamp(16px, 1.35vw, 19px); }
+.b-txt p { font-size: 14px; }
+.s-pr, .s-inf, .s-seo, .s-act, .s-ev { zoom: 1 !important; transform: scale(.88); transform-origin: center; }
+.stats b { font-size: clamp(26px, 2.7vw, 36px); }
+
+@media (min-width: 1400px) {
+  .wrap, #porto .wrap, header .wrap,
+  #porto .wrap,#tentang .wrap,#alur .wrap,#insight .wrap,#faq .wrap,#paket .wrap,#kontak .wrap { width: min(100% - 64px, 1160px); }
+}
+@media (max-width: 980px) {
+  .wrap, #porto .wrap, header .wrap,
+  #porto .wrap,#tentang .wrap,#alur .wrap,#insight .wrap,#faq .wrap,#paket .wrap,#kontak .wrap { width: calc(100% - 40px); }
+  .top3 { min-height: auto; padding-block: 42px 28px; }
+  .top3 .wrap:first-of-type { grid-template-columns: 1fr 1fr; }
+  .copy h1 { font-size: clamp(34px, 4.8vw, 46px); }
+  #scene { height: 330px; }
+  #stage { height: 320px; }
+  #layanan .cards { height: auto; }
+  #layanan .card.on { min-height: 240px; }
+  .bids { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 240px; }
+  .b-pr { grid-column: 1 / -1; grid-row: auto; }
+  .b-pr .b-art { height: 230px; flex: none; }
+  .b-inf,.b-seo,.b-act,.b-ev { grid-column: auto; }
+  .s-pr, .s-inf, .s-seo, .s-act, .s-ev { transform: scale(.78); }
+}
+@media (max-width: 700px) {
+  html { font-size: 15px; }
+  body { font-size: 14.5px; }
+  .wrap, #porto .wrap, header .wrap,
+  #porto .wrap,#tentang .wrap,#alur .wrap,#insight .wrap,#faq .wrap,#paket .wrap,#kontak .wrap { width: calc(100% - 32px); }
+  header .wrap { min-height: 58px; }
+  .logo { font-size: 15px; }
+  .logo img { height: 32px; }
+  section { padding-block: 40px; }
+  .top3 { padding-block: 30px 18px; }
+  .top3 .wrap:first-of-type { grid-template-columns: 1fr; gap: 10px; }
+  .copy h1 { font-size: clamp(32px, 8.5vw, 40px); line-height: 1.12; margin-block: 10px; }
+  .copy p { font-size: 14.5px; }
+  #scene { height: 250px; }
+  #logo3d { width: min(230px, 62%); }
+  .proof { margin-top: 14px; }
+  .proof li { font-size: 10.5px; padding-inline: 10px; }
+  .proof b { font-size: 20px; }
+  .hero { padding-block: 32px 26px; }
+  .intro { padding-inline: 0; }
+  .intro h1 { font-size: clamp(30px, 8vw, 38px); }
+  .intro p { font-size: 14.5px; }
+  #stage { zoom: 1 !important; height: 300px; margin-top: 16px; }
+  .hint { margin: 4px 0 18px; font-size: 11px; }
+  .cols { grid-template-columns: 1fr; padding-inline: 0; }
+  #layanan .cards { display: flex; flex-direction: column; height: auto; gap: 8px; }
+  #layanan .card { min-height: 0; padding: 15px 42px 15px 52px; }
+  #layanan .card.on { min-height: 210px; padding: 17px; }
+  #layanan .card:not(.on)>h3 { writing-mode: horizontal-tb; rotate: none; white-space: normal; margin: 0; font-size: 15px; }
+  #layanan .card>svg { left: 15px; top: 15px; width: 22px; height: 22px; }
+  #layanan .card>p { font-size: 13.5px; }
+  #layanan .shot { max-width: 118px; }
+  #porto { margin-top: -28px; padding: 58px 0 38px; }
+  .b-head { margin-bottom: 18px; }
+  .b-head h2 { font-size: 30px; line-height: 1.08; }
+  .b-head p { font-size: 13.5px; }
+  .bids { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; }
+  .bid { min-height: 230px; }
+  .b-pr { grid-column: auto; }
+  .b-pr .b-art { height: 190px; flex: none; }
+  .b-inf .b-art,.b-seo .b-art,.b-act .b-art,.b-ev .b-art { height: 145px; flex: none; }
+  .s-pr, .s-inf, .s-seo, .s-act, .s-ev { zoom: 1 !important; transform: scale(.72); }
+  .b-pr .s-pr { transform: scale(.78); }
+  .b-txt, .b-pr .b-txt { padding: 0 16px 16px; }
+  .b-txt h3 { font-size: 16px; }
+  .b-txt p { font-size: 13px; }
+  .b-pr h3 { font-size: 20px; }
+  .b-pr p { font-size: 13px; }
+  .stats { gap: 8px; }
+  .stats div { padding: 14px 8px; }
+  .stats b { font-size: 24px; }
+  .bento { grid-template-columns: 1fr; }
+  .show,.quote { grid-column: auto; }
+  .show { min-height: 210px; }
+  .show b { font-size: 56px; }
+  .show h3 { font-size: 22px; }
+  .quote em { font-size: 26px; }
+  .cta { padding: 20px 16px; }
+}
+@media (max-width: 380px) {
+  .wrap, #porto .wrap, header .wrap,
+  #porto .wrap,#tentang .wrap,#alur .wrap,#insight .wrap,#faq .wrap,#paket .wrap,#kontak .wrap { width: calc(100% - 28px); }
+  #scene { height: 220px; }
+  #stage { height: 270px; }
+  .proof li { padding-inline: 7px; }
+}
+/* === END FINAL RESPONSIVE SCALE === */
