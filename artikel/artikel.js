@@ -1,0 +1,4 @@
+const q=s=>document.querySelector(s);q('.wa').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);
+q('.share button').onclick=e=>navigator.clipboard.writeText(location.href).then(()=>e.target.textContent='Tautan tersalin',()=>e.target.textContent='Gagal menyalin');
+q('.mtoc').onclick=e=>{if(e.target.tagName==='A')q('.mtoc').open=false};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:600,easing:'ease-out'});o.unobserve(e.target)}}));document.querySelectorAll('article>:is(h2,blockquote,figure,ul,ol,.tb,.stat,.cta)').forEach(e=>o.observe(e))}

@@ -85,7 +85,7 @@ wrap.innerHTML='<div class="sw-track"></div><div class="sw-nav"><button type="bu
 const track=wrap.firstChild,dots=wrap.querySelector('.sw-dots'),[prev,next]=wrap.querySelectorAll('button');
 track.append(mag.querySelector('.cover').cloneNode(true));
 [...mag.querySelectorAll('.list li')].forEach((li,i)=>{const [head,tags]=art[i],c=document.createElement('div');c.className='cover t'+i;
-c.innerHTML=`<div class="paper" aria-hidden="true"><b class="pm">${li.querySelector('svg').outerHTML}</b><p class="ph1"><mark>${head}</mark></p>${tags.map(x=>`<u>${x}</u>`).join('')}</div><div class="cover-txt"><small>${li.querySelector('small').innerHTML}</small><h3>${li.querySelector('h3').innerHTML}</h3><span>Segera hadir</span></div>`;track.append(c)});
+c.innerHTML=`<div class="paper" aria-hidden="true"><b class="pm">${li.querySelector('svg').outerHTML}</b><p class="ph1"><mark>${head}</mark></p>${tags.map(x=>`<u>${x}</u>`).join('')}</div><div class="cover-txt"><small>${li.querySelector('small').innerHTML}</small><h3>${li.querySelector('h3').innerHTML}</h3><span>Segera hadir</span></div>`;const o=li.querySelector('.ov');if(o){const im=document.createElement('img');im.className='cimg';im.alt='';im.src=o.getAttribute('href').replace('.html','.jpg');c.querySelector('.paper').replaceWith(im);c.prepend(o.cloneNode());c.querySelector('.cover-txt span').textContent='Baca artikel →'}track.append(c)});
 mag.after(wrap);
 const cards=[...track.children];let cur=0;
 const go=i=>{const c=cards[Math.max(0,Math.min(cards.length-1,i))];track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'})};
