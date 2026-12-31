@@ -2,20 +2,22 @@
 <style>*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#fbf9f4;color:#0b1e3d}header{background:#0b1e3d;color:#fff;padding:18px 20px;border-bottom:4px solid #f5a300;font-weight:700}main{max-width:760px;margin:auto;padding:20px}section{background:#fff;border:1px solid #0b1e3d1a;border-radius:14px;padding:20px;margin-bottom:16px}label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9cfdd;border-radius:8px}small{color:#525c70}button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 26px;background:#0b1e3d;color:#fff;cursor:pointer;margin:0 8px 8px 0}button.alt{background:#f5a300;color:#0b1e3d}button:disabled{opacity:.5}#msg{white-space:pre-wrap;font-weight:600}iframe{width:100%;height:70vh;border:1px solid #c9cfdd;border-radius:12px;background:#fff}</style></head><body>
 <header>MB Communication · Tulis Artikel</header><main>
 <section><label for="tk">Kunci akses (token GitHub)</label><input id="tk" type="password" autocomplete="off"><small>Cukup diisi sekali di perangkat ini. Jangan dipakai di komputer umum, dan jangan dibagikan.</small></section>
+<section><h3>Artikel yang sudah terbit</h3><button id="load" type="button">Tampilkan daftar</button><div id="ls"></div></section>
 <section><label for="t">Judul</label><input id="t" maxlength="150">
 <label for="k">Kategori</label><select id="k"><option>Public Relations &amp; Media</option><option>Digital Marketing</option><option>SEO &amp; GEO</option><option>Branding &amp; Storytelling</option><option>Influencer Marketing</option><option>Event &amp; Activation</option></select>
 <label for="d">Ringkasan untuk Google</label><textarea id="d" rows="3" maxlength="170"></textarea><small id="n">0 huruf (ideal 140–160)</small>
 <label for="f">Foto sampul (mendatar)</label><input id="f" type="file" accept="image/*">
 <label for="b">Isi artikel</label><textarea id="b" rows="16"></textarea><small>Beri satu baris kosong antarparagraf. <b>## </b>untuk subjudul, <b>- </b>untuk poin, <b>&gt; </b>untuk kutipan, <b>**teks**</b> untuk huruf tebal.</small></section>
+<section id="eds" hidden><label for="s">Judul SEO (tampil di Google)</label><input id="s"><label for="ld">Paragraf pembuka</label><textarea id="ld" rows="3"></textarea><label>Isi artikel (klik teksnya untuk mengubah)</label><div id="ed" contenteditable="true" style="border:1px solid #ccd;border-radius:8px;padding:12px;max-height:420px;overflow:auto;background:#fff;color:#111"></div><small>Kosongkan foto kalau tidak diganti. Untuk mengganti seluruh isi, tulis di kotak "Isi artikel" di atas.</small><p><button id="epv" type="button">Pratinjau perubahan</button> <button id="save" type="button" class="alt">Simpan perubahan</button> <button id="cancel" type="button">Batal</button></p></section>
 <button id="pv">Pratinjau</button><button id="go" class="alt">Terbitkan</button><p id="msg" role="status"></p><iframe id="fr" sandbox="" title="Pratinjau" hidden></iframe></main>
 <script>
-const REPO='rraarmnsyh/MB-COMUNICATION',BR='master',SITE='https://www.mbcommunication.co.id/',TPL='artikel/seo-vs-geo-era-ai.html';
+const REPO='rraarmnsyh/MB-COMUNICATION',BR='master',SITE='https://www.mbcommunication.co.id/',x_=0;let TPL='artikel/seo-vs-geo-era-ai.html',cur=null;
 const $=i=>document.getElementById(i),say=m=>$('msg').textContent=m;
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
 try{$('tk').value=localStorage.mbToken||'';const x=JSON.parse(localStorage.mbDraft||'{}');['t','k','d','b'].forEach(i=>x[i]&&($(i).value=x[i]))}catch(e){}
 const count=()=>$('n').textContent=$('d').value.length+' huruf (ideal 140–160)';count();
-addEventListener('input',()=>{count();try{localStorage.mbToken=$('tk').value.trim();localStorage.mbDraft=JSON.stringify({t:$('t').value,k:$('k').value,d:$('d').value,b:$('b').value})}catch(e){}});
+addEventListener('input',()=>{count();try{localStorage.mbToken=$('tk').value.trim();if(!cur)localStorage.mbDraft=JSON.stringify({t:$('t').value,k:$('k').value,d:$('d').value,b:$('b').value})}catch(e){}});
 function data(){const v={t:$('t').value.trim(),k:$('k').value,d:$('d').value.trim().replace(/\s+/g,' '),b:$('b').value.trim(),f:$('f').files[0]};
  if(!v.t||!v.d||!v.b||!v.f)throw Error('Judul, ringkasan, foto, dan isi wajib diisi.');
  v.slug=v.t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
@@ -68,4 +70,100 @@ $('go').onclick=async()=>{try{const v=data();if(!$('tk').value.trim())throw Erro
  await post('git/refs/heads/'+BR,{sha:nc.sha},'PATCH');
  try{delete localStorage.mbDraft}catch(e){}
  say('Berhasil. Tunggu 1–2 menit, lalu buka:\n'+url)}catch(e){say(e.message);$('go').disabled=false}};
+</script><script>
+const ART=p=>'artikel/'+p, U=SITE+'artikel/';
+const doc=h=>new DOMParser().parseFromString(h,'text/html');
+const today=()=>new Date().toLocaleDateString('en-CA');
+async function snap(){const head=(await api('git/ref/heads/'+BR)).object.sha,tree=(await api('git/commits/'+head)).tree.sha;
+ const all=(await api('git/trees/'+tree+'?recursive=1')).tree.map(f=>f.path);
+ return {head,tree,all,read:p=>api('contents/'+p+'?ref='+head,{},true)}}
+async function commit(g,files,msg){const t=await post('git/trees',{base_tree:g.tree,tree:files.map(f=>({mode:'100644',type:'blob',...f}))});
+ const c=await post('git/commits',{message:msg,tree:t.sha,parents:[g.head]});await post('git/refs/heads/'+BR,{sha:c.sha},'PATCH')}
+// blok kartu artikel di beranda: daftar (li) atau sorotan utama (cover)
+const liRe=s=>new RegExp('<li>(?:(?!</li>)[\\s\\S])*?href="artikel/'+s+'\\.html"[\\s\\S]*?</li>');
+const coverRe=s=>new RegExp('<div class="cover">(?:(?!</div></div>)[\\s\\S])*?href="artikel/'+s+'\\.html"[\\s\\S]*?</div></div>');
+const relRe=s=>new RegExp('<a href="'+s+'\\.html"><img[^>]*><small>[\\s\\S]*?</b></a>','g');
+async function list(){
+ const cards=[...doc(await api('contents/index.html?ref='+BR,{},true)).querySelectorAll('.mag a.ov[href^="artikel/"]')];
+ if(cards[0])TPL=cards[0].getAttribute('href');
+ $('ls').replaceChildren(...cards.map(a=>{const slug=a.getAttribute('href').slice(8,-5),title=a.parentElement.querySelector('h3').textContent;
+  const row=document.createElement('p'),n=document.createElement('span');n.textContent=title+' ';row.append(n);
+  for(const [label,fn] of [['Edit',()=>edit(slug)],['Hapus',()=>remove(slug,title)]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>fn().catch(e=>say(e.message));row.append(b,' ')}
+  return row}))}
+function clean(root){root.querySelectorAll('script,iframe,style,meta,link').forEach(e=>e.remove());
+ root.querySelectorAll('span,font').forEach(e=>e.replaceWith(...e.childNodes));
+ root.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{if(a.name==='style'||a.name.startsWith('on'))e.removeAttribute(a.name)}))}
+function mode(on){$('eds').hidden=!on;$('pv').hidden=$('go').hidden=on;$('fr').hidden=true}
+async function edit(slug){say('Membuka artikel…');
+ const raw=await api('contents/'+ART(slug)+'.html?ref='+BR,{},true),x=doc(raw),q=s=>x.querySelector(s);
+ cur={slug,raw};
+ $('t').value=q('header h1').textContent;$('k').value=q('header small').textContent;$('s').value=x.title;
+ $('ld').value=q('header p').textContent;$('d').value=q('meta[name=description]').content;$('b').value='';$('f').value='';count();
+ const a=q('article');a.querySelectorAll('.mtoc,.cta').forEach(e=>e.remove());clean(a);
+ a.querySelectorAll('img').forEach(i=>{const src=i.getAttribute('src');if(!/^(https?:|\/|\.)/.test(src)){i.dataset.src=src;i.setAttribute('src','../artikel/'+src)}});
+ $('ed').innerHTML=a.innerHTML;document.execCommand('defaultParagraphSeparator',false,'p');
+ mode(true);say('Mode edit. Alamat (URL) artikel tidak berubah.')}
+function build(){const v={t:$('t').value.trim(),k:$('k').value,d:$('d').value.trim().replace(/\s+/g,' '),lead:$('ld').value.trim(),f:$('f').files[0]};
+ v.s=$('s').value.trim()||v.t;
+ if(!v.t||!v.d||!v.lead)throw Error('Judul, ringkasan, dan paragraf pembuka wajib diisi.');
+ const x=doc(cur.raw),q=s=>x.querySelector(s),box=document.createElement('div');
+ box.innerHTML=$('b').value.trim()?body($('b').value.trim()).html:$('ed').innerHTML;clean(box);
+ box.querySelectorAll('img[data-src]').forEach(i=>{i.setAttribute('src',i.dataset.src);delete i.dataset.src});
+ if(!box.textContent.trim())throw Error('Isi artikel kosong.');
+ const links=[...box.querySelectorAll('h2')].map((h,i)=>{h.id='b'+(i+1);return `<a href="#b${i+1}">${esc(h.textContent)}</a>`}).join('');
+ const set=(s,val)=>q(s)&&q(s).setAttribute('content',val);
+ x.title=v.s;set('meta[name=description]',v.d);set('meta[property="og:description"]',v.d);set('meta[property="og:title"]',v.s);
+ const ld=q('script[type="application/ld+json"]'),j=JSON.parse(ld.textContent);
+ Object.assign(j,{headline:v.t,description:v.d,dateModified:today()});ld.textContent=JSON.stringify(j).replace(/</g,'\\u003c');
+ q('header h1').textContent=v.t;q('header small').textContent=v.k;q('header p').textContent=v.lead;
+ q('header span')&&(q('header span').textContent=`MB Communication · ${Math.max(1,Math.round(box.textContent.split(/\s+/).length/200))} menit baca`);
+ const cta=q('article .cta');q('aside').innerHTML=links?'<b>Daftar isi</b>'+links:'';
+ q('article').innerHTML=(links?`<details class="mtoc"><summary>Daftar isi</summary>${links}</details>`:'')+box.innerHTML+(cta?cta.outerHTML:'');
+ return {v,x}}
+$('epv').onclick=async()=>{try{const {v,x}=build(),b=x.createElement('base');b.href=new URL('../artikel/',location.href).href;x.head.prepend(b);
+ if(v.f)x.querySelector('img.cover').src=await photo(v.f,1536,'image/jpeg',.82);$('fr').srcdoc=out(x);$('fr').hidden=false;say('')}catch(e){say(e.message)}};
+$('save').onclick=async()=>{try{const {v,x}=build(),slug=cur.slug;if(!confirm('Simpan perubahan ke website?'))return;$('save').disabled=true;say('Menyimpan…');
+ const g=await snap();if(await g.read(ART(slug)+'.html')!==cur.raw)throw Error('Artikel ini baru saja diubah orang lain. Klik Edit lagi.');
+ const files=[{path:ART(slug)+'.html',content:out(x)}];
+ let index=await g.read('index.html');
+ const card=h=>{const t=document.createElement('template');t.innerHTML=h;const c=t.content.firstElementChild;
+  c.querySelector('h3').textContent=v.t;c.querySelector('small').textContent=v.k;c.querySelector('a.ov').setAttribute('aria-label','Baca: '+v.t);
+  if(v.f){c.querySelector('img')?.setAttribute('src',ART(slug)+'.webp');c.querySelector('i.th')?.setAttribute('style',`background-image:url(${ART(slug)}.webp)`)}
+  return c.outerHTML};
+ index=index.replace(coverRe(slug),card).replace(liRe(slug),card);
+ files.push({path:'index.html',content:index});
+ const llms=await g.read('llms.txt');
+ files.push({path:'llms.txt',content:llms.split('\n').map(l=>l.includes(U+slug+'.html)')?`- [${v.s.replace(/[\[\]]/g,'')}](${U+slug}.html): ${v.d}`:l).join('\n')});
+ const map=await g.read('sitemap.xml');
+ files.push({path:'sitemap.xml',content:map.replace(new RegExp('(/'+slug+'\\.html</loc><lastmod>)[^<]*'),'$1'+today())});
+ for(const p of g.all.filter(p=>/^artikel\/[^/]+\.html$/.test(p)&&p!==ART(slug)+'.html')){const h=await g.read(p),n=h.replace(relRe(slug),m=>m.replace(/<small>[\s\S]*<\/b>/,()=>`<small>${esc(v.k)}</small><b>${esc(v.t)}</b>`));if(n!==h)files.push({path:p,content:n})}
+ if(v.f)for(const [ext,w,type,qual] of [['jpg',1536,'image/jpeg',.82],['webp',760,'image/webp',.75]]){
+  const b=await post('git/blobs',{content:(await photo(v.f,w,type,qual)).split(',')[1],encoding:'base64'});files.push({path:ART(slug)+'.'+ext,sha:b.sha})}
+ await commit(g,files,'Edit artikel: '+v.t);
+ say('Tersimpan. Tunggu 1–2 menit, lalu buka:\n'+U+slug+'.html');mode(false);cur=null;$('t').value=$('d').value=$('b').value='';list()
+}catch(e){say(e.message)}finally{$('save').disabled=false}};
+async function remove(slug,title){if(!confirm('HAPUS artikel “'+title+'” dari website?'))return;say('Menghapus…');
+ const g=await snap();let index=await g.read('index.html');
+ if(coverRe(slug).test(index)){ // sorotan utama dihapus: naikkan artikel berikutnya
+  const next=(index.match(/<li>(?:(?!<\/li>)[\s\S])*?<\/li>/g)||[]).find(l=>l.includes('class="ov"')&&!l.includes(slug+'.html'));
+  if(!next)throw Error('Ini artikel terakhir, tidak bisa dihapus.');
+  const t=document.createElement('template');t.innerHTML=next;const c=t.content.firstElementChild,a=c.querySelector('a.ov');
+  const img=c.querySelector('i.th').getAttribute('style').match(/url\(['"]?([^'")]+)/)[1],h=c.querySelector('h3').textContent;
+  const cover=`<div class="cover">${a.outerHTML}<img class="cimg" loading="lazy" src="${img}" alt=""><div class="cover-txt"><small>${esc(c.querySelector('small').textContent)}</small><h3>${esc(h)}</h3><span>Baca artikel →</span></div></div>`;
+  index=index.replace(next,'').replace(coverRe(slug),()=>cover)}
+ else index=index.replace(liRe(slug),'');
+ const files=[{path:'index.html',content:index},
+  {path:'sitemap.xml',content:(await g.read('sitemap.xml')).replace(new RegExp('[ \\t]*<url><loc>[^<]*/'+slug+'\\.html</loc>[\\s\\S]*?</url>\\n?'),'')},
+  {path:'llms.txt',content:(await g.read('llms.txt')).split('\n').filter(l=>!l.includes(U+slug+'.html)')).join('\n')}];
+ for(const e of ['html','jpg','webp'])if(g.all.includes(ART(slug)+'.'+e))files.push({path:ART(slug)+'.'+e,sha:null});
+ const inline=new RegExp('<a [^>]*href="(?:'+U+')?'+slug+'\\.html"[^>]*>([\\s\\S]*?)</a>','g');
+ for(const p of g.all.filter(p=>/^artikel\/[^/]+\.html$/.test(p)&&p!==ART(slug)+'.html')){const h=await g.read(p),n=h.replace(relRe(slug),'').replace(inline,'$1');if(n!==h)files.push({path:p,content:n})}
+ await commit(g,files,'Hapus artikel: '+title);
+ say('Artikel dihapus. Tunggu 1–2 menit.');mode(false);cur=null;list()}
+$('load').onclick=()=>list().catch(e=>say(e.message));
+$('cancel').onclick=()=>location.reload();
+$('ed').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+$('ed').addEventListener('drop',e=>e.preventDefault());
+// contoh untuk artikel baru: pakai artikel yang masih ada
+fetch('../index.html').then(r=>r.text()).then(h=>{const a=doc(h).querySelector('.mag a.ov[href^="artikel/"]');if(a)TPL=a.getAttribute('href')});
 </script></body></html>
