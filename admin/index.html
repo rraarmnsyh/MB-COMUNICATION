@@ -1,5 +1,11 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Artikel | MB Communication</title><link rel="icon" href="../assets/favicon.png">
-<style>*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#fbf9f4;color:#0b1e3d}header{background:#0b1e3d;color:#fff;padding:18px 20px;border-bottom:4px solid #f5a300;font-weight:700}main{max-width:760px;margin:auto;padding:20px}section{background:#fff;border:1px solid #0b1e3d1a;border-radius:14px;padding:20px;margin-bottom:16px}label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9cfdd;border-radius:8px}small{color:#525c70}button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 26px;background:#0b1e3d;color:#fff;cursor:pointer;margin:0 8px 8px 0}button.alt{background:#f5a300;color:#0b1e3d}button:disabled{opacity:.5}#msg{white-space:pre-wrap;font-weight:600}iframe{width:100%;height:70vh;border:1px solid #c9cfdd;border-radius:12px;background:#fff}</style></head><body>
+<style>*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#fbf9f4;color:#0b1e3d}header{background:#0b1e3d;color:#fff;padding:18px 20px;border-bottom:4px solid #f5a300;font-weight:700}main{max-width:760px;margin:auto;padding:20px}section{background:#fff;border:1px solid #0b1e3d1a;border-radius:14px;padding:20px;margin-bottom:16px}label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9cfdd;border-radius:8px}small{color:#525c70}button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 26px;background:#0b1e3d;color:#fff;cursor:pointer;margin:0 8px 8px 0}button.alt{background:#f5a300;color:#0b1e3d}button:disabled{opacity:.5}#msg{white-space:pre-wrap;font-weight:600}iframe{width:100%;height:70vh;border:1px solid #c9cfdd;border-radius:12px;background:#fff}#ls .row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #0b1e3d17}
+#ls .row div{min-width:0}#ls b{display:block;line-height:1.4;overflow-wrap:anywhere}#ls .act{display:flex;gap:8px;flex:none}
+#ls button{margin:0;padding:7px 18px;font-size:14px;border:1.5px solid #0b1e3d}
+#ls button.del{background:#fff;color:#b42318;border-color:#e3b4af}#ls button.del:hover{background:#b42318;color:#fff}
+section h3{margin:0 0 12px}#msg:not(:empty){position:sticky;bottom:12px;background:#0b1e3d;color:#fff;padding:12px 16px;border-radius:10px;border-left:4px solid #f5a300}
+@media(max-width:560px){#ls .row{flex-direction:column;align-items:flex-start;gap:8px}}
+</style></head><body>
 <header>MB Communication · Tulis Artikel</header><main>
 <section><label for="tk">Kunci akses (token GitHub)</label><input id="tk" type="password" autocomplete="off"><small>Cukup diisi sekali di perangkat ini. Jangan dipakai di komputer umum, dan jangan dibagikan.</small></section>
 <section><h3>Artikel yang sudah terbit</h3><button id="load" type="button">Tampilkan daftar</button><div id="ls"></div></section>
@@ -87,8 +93,9 @@ async function list(){
  const cards=[...doc(await api('contents/index.html?ref='+BR,{},true)).querySelectorAll('.mag a.ov[href^="artikel/"]')];
  if(cards[0])TPL=cards[0].getAttribute('href');
  $('ls').replaceChildren(...cards.map(a=>{const slug=a.getAttribute('href').slice(8,-5),title=a.parentElement.querySelector('h3').textContent;
-  const row=document.createElement('p'),n=document.createElement('span');n.textContent=title+' ';row.append(n);
-  for(const [label,fn] of [['Edit',()=>edit(slug)],['Hapus',()=>remove(slug,title)]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>fn().catch(e=>say(e.message));row.append(b,' ')}
+  const row=document.createElement('div'),info=document.createElement('div'),t=document.createElement('b'),k=document.createElement('small'),act=document.createElement('div');
+  row.className='row';act.className='act';t.textContent=title;k.textContent=a.parentElement.querySelector('small').textContent;info.append(t,k);row.append(info,act);
+  for(const [label,fn] of [['Edit',()=>edit(slug)],['Hapus',()=>remove(slug,title)]]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;if(label==='Hapus')btn.className='del';btn.onclick=()=>fn().catch(e=>say(e.message));act.append(btn)}
   return row}))}
 function clean(root){root.querySelectorAll('script,iframe,style,meta,link').forEach(e=>e.remove());
  root.querySelectorAll('span,font').forEach(e=>e.replaceWith(...e.childNodes));
