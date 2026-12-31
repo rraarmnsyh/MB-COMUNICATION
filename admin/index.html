@@ -1,0 +1,71 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Artikel | MB Communication</title><link rel="icon" href="../assets/favicon.png">
+<style>*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#fbf9f4;color:#0b1e3d}header{background:#0b1e3d;color:#fff;padding:18px 20px;border-bottom:4px solid #f5a300;font-weight:700}main{max-width:760px;margin:auto;padding:20px}section{background:#fff;border:1px solid #0b1e3d1a;border-radius:14px;padding:20px;margin-bottom:16px}label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9cfdd;border-radius:8px}small{color:#525c70}button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 26px;background:#0b1e3d;color:#fff;cursor:pointer;margin:0 8px 8px 0}button.alt{background:#f5a300;color:#0b1e3d}button:disabled{opacity:.5}#msg{white-space:pre-wrap;font-weight:600}iframe{width:100%;height:70vh;border:1px solid #c9cfdd;border-radius:12px;background:#fff}</style></head><body>
+<header>MB Communication · Tulis Artikel</header><main>
+<section><label for="tk">Kunci akses (token GitHub)</label><input id="tk" type="password" autocomplete="off"><small>Cukup diisi sekali di perangkat ini. Jangan dipakai di komputer umum, dan jangan dibagikan.</small></section>
+<section><label for="t">Judul</label><input id="t" maxlength="150">
+<label for="k">Kategori</label><select id="k"><option>Public Relations &amp; Media</option><option>Digital Marketing</option><option>SEO &amp; GEO</option><option>Branding &amp; Storytelling</option><option>Influencer Marketing</option><option>Event &amp; Activation</option></select>
+<label for="d">Ringkasan untuk Google</label><textarea id="d" rows="3" maxlength="170"></textarea><small id="n">0 huruf (ideal 140–160)</small>
+<label for="f">Foto sampul (mendatar)</label><input id="f" type="file" accept="image/*">
+<label for="b">Isi artikel</label><textarea id="b" rows="16"></textarea><small>Beri satu baris kosong antarparagraf. <b>## </b>untuk subjudul, <b>- </b>untuk poin, <b>&gt; </b>untuk kutipan, <b>**teks**</b> untuk huruf tebal.</small></section>
+<button id="pv">Pratinjau</button><button id="go" class="alt">Terbitkan</button><p id="msg" role="status"></p><iframe id="fr" sandbox="" title="Pratinjau" hidden></iframe></main>
+<script>
+const REPO='rraarmnsyh/MB-COMUNICATION',BR='master',SITE='https://www.mbcommunication.co.id/',TPL='artikel/seo-vs-geo-era-ai.html';
+const $=i=>document.getElementById(i),say=m=>$('msg').textContent=m;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+try{$('tk').value=localStorage.mbToken||'';const x=JSON.parse(localStorage.mbDraft||'{}');['t','k','d','b'].forEach(i=>x[i]&&($(i).value=x[i]))}catch(e){}
+const count=()=>$('n').textContent=$('d').value.length+' huruf (ideal 140–160)';count();
+addEventListener('input',()=>{count();try{localStorage.mbToken=$('tk').value.trim();localStorage.mbDraft=JSON.stringify({t:$('t').value,k:$('k').value,d:$('d').value,b:$('b').value})}catch(e){}});
+function data(){const v={t:$('t').value.trim(),k:$('k').value,d:$('d').value.trim().replace(/\s+/g,' '),b:$('b').value.trim(),f:$('f').files[0]};
+ if(!v.t||!v.d||!v.b||!v.f)throw Error('Judul, ringkasan, foto, dan isi wajib diisi.');
+ v.slug=v.t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
+ if(!v.slug)throw Error('Judul harus memuat huruf atau angka.');return v}
+function body(text){const toc=[];const html=text.replace(/\r/g,'').split(/\n\s*\n/).map(p=>{const L=p.trim().split('\n');
+ if(p.trim().startsWith('## ')){const h=L.shift().slice(3);toc.push(h);return `<h2 id="b${toc.length}">${inline(h)}</h2>`+(L.length?`<p>${inline(L.join(' '))}</p>`:'')}
+ if(L.every(l=>l.startsWith('- ')))return '<ul>'+L.map(l=>`<li><p>${inline(l.slice(2))}</p></li>`).join('')+'</ul>';
+ if(L[0].startsWith('> '))return `<blockquote><p>${inline(L.map(l=>l.replace(/^> ?/,'')).join(' '))}</p></blockquote>`;
+ return `<p>${inline(L.join(' '))}</p>`}).join('');
+ return {html,links:toc.map((h,i)=>`<a href="#b${i+1}">${esc(h)}</a>`).join('')}}
+function article(tpl,v){const x=new DOMParser().parseFromString(tpl,'text/html'),q=s=>x.querySelector(s),url=SITE+'artikel/'+v.slug+'.html',img=SITE+'artikel/'+v.slug+'.jpg';
+ const set=(s,a,val)=>q(s)&&q(s).setAttribute(a,val);
+ x.title=v.t;['meta[name=description]','meta[property="og:description"]'].forEach(s=>set(s,'content',v.d));
+ set('meta[property="og:title"]','content',v.t);set('meta[property="og:url"]','content',url);set('meta[property="og:image"]','content',img);set('link[rel=canonical]','href',url);
+ const ld=q('script[type="application/ld+json"]'),j=JSON.parse(ld.textContent),day=new Date().toLocaleDateString('en-CA');
+ Object.assign(j,{headline:v.t,description:v.d,image:img,mainEntityOfPage:url,datePublished:day,dateModified:day});ld.textContent=JSON.stringify(j).replace(/</g,'\\u003c');
+ q('header small').textContent=v.k;q('header h1').textContent=v.t;q('header p').textContent=v.d;
+ q('header span').textContent=`MB Communication · ${Math.max(1,Math.round(v.b.split(/\s+/).length/200))} menit baca`;
+ set('img.cover','src',v.slug+'.jpg');set('img.cover','alt','Ilustrasi artikel: '+v.t);
+ const c=body(v.b),cta=q('article .cta');q('aside').innerHTML=c.links?'<b>Daftar isi</b>'+c.links:'';
+ q('article').innerHTML=(c.links?`<details class="mtoc"><summary>Daftar isi</summary>${c.links}</details>`:'')+c.html+(cta?cta.outerHTML:'');
+ return x}
+const out=x=>'<!doctype html>\n'+x.documentElement.outerHTML+'\n';
+async function photo(file,w,type,qual){const im=await createImageBitmap(file),h=Math.round(w*2/3),c=document.createElement('canvas');c.width=w;c.height=h;
+ const s=Math.max(w/im.width,h/im.height),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s);
+ const blob=await new Promise(r=>c.toBlob(r,type,qual));if(blob.type!==type)throw Error('Browser ini tidak bisa membuat WebP. Pakai Chrome atau Edge.');
+ return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)})}
+async function api(path,opt={},raw){const r=await fetch('https://api.github.com/repos/'+REPO+'/'+path,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+$('tk').value.trim(),Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
+ if(!r.ok){const e=Error(r.status===401?'Kunci akses salah atau kedaluwarsa.':r.status===403?'Kunci akses tidak punya izin menulis.':'GitHub menolak ('+r.status+').');e.status=r.status;throw e}
+ return raw?r.text():r.json()}
+const post=(p,o,method='POST')=>api(p,{method,body:JSON.stringify(o)});
+$('pv').onclick=async()=>{try{const v=data(),r=await fetch('../'+TPL);if(!r.ok)throw Error('Contoh artikel tidak ditemukan.');
+ const x=article(await r.text(),v),base=x.createElement('base');base.href=new URL('../artikel/',location.href).href;x.head.prepend(base);
+ x.querySelector('img.cover').src=await photo(v.f,1536,'image/jpeg',.82);$('fr').srcdoc=out(x);$('fr').hidden=false;say('')}catch(e){say(e.message)}};
+$('go').onclick=async()=>{try{const v=data();if(!$('tk').value.trim())throw Error('Isi dulu kunci aksesnya.');
+ if(!confirm('Terbitkan “'+v.t+'” ke website?'))return;$('go').disabled=true;say('Menerbitkan…');
+ const head=(await api('git/ref/heads/'+BR)).object.sha,tree=(await api('git/commits/'+head)).tree.sha,read=p=>api('contents/'+p+'?ref='+head,{},true);
+ const path='artikel/'+v.slug;
+ try{await read(path+'.html');throw Error('Sudah ada artikel dengan judul ini. Ganti judulnya.')}catch(e){if(e.status!==404)throw e}
+ const [tpl,index,map,llms]=await Promise.all([TPL,'index.html','sitemap.xml','llms.txt'].map(read));
+ const mark='<ul class="list">';if(!index.includes(mark)||!map.includes('</urlset>'))throw Error('Susunan beranda atau sitemap berubah. Hubungi pengelola website.');
+ const li=`<li><a class="ov" href="${path}.html" aria-label="Baca: ${esc(v.t)}"></a><i class="th" style="background-image:url(${path}.webp)"></i><div><small>${esc(v.k)}</small><h3>${esc(v.t)}</h3></div><span class="rd">Baca →</span></li>`;
+ const day=new Date().toLocaleDateString('en-CA'),url=SITE+path+'.html';
+ const files=[[path+'.html',out(article(tpl,v))],['index.html',index.replace(mark,()=>mark+li)],
+  ['sitemap.xml',map.replace('</urlset>',()=>`  <url><loc>${url}</loc><lastmod>${day}</lastmod></url>\n</urlset>`)],
+  ['llms.txt',llms.trimEnd()+`\n- [${v.t.replace(/[\[\]]/g,'')}](${url}): ${v.d}\n`]].map(([p,content])=>({path:p,mode:'100644',type:'blob',content}));
+ for(const [ext,w,type,qual] of [['jpg',1536,'image/jpeg',.82],['webp',760,'image/webp',.75]]){
+  const b=await post('git/blobs',{content:(await photo(v.f,w,type,qual)).split(',')[1],encoding:'base64'});files.push({path:path+'.'+ext,mode:'100644',type:'blob',sha:b.sha})}
+ const nt=await post('git/trees',{base_tree:tree,tree:files}),nc=await post('git/commits',{message:'Artikel baru: '+v.t,tree:nt.sha,parents:[head]});
+ await post('git/refs/heads/'+BR,{sha:nc.sha},'PATCH');
+ try{delete localStorage.mbDraft}catch(e){}
+ say('Berhasil. Tunggu 1–2 menit, lalu buka:\n'+url)}catch(e){say(e.message);$('go').disabled=false}};
+</script></body></html>
