@@ -43,7 +43,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('#stage img').forEach(m=>{const k=m.src.split('/').pop().replace('.svg','');['jpg','png'].forEach(x=>{const t=new Image(),s=`assets/foto/${k}.${x}`;t.onload=()=>m.src=s;t.src=s})});
 /* logo 3D: lapisan bertumpuk, bisa digeser dan diklik */
 (()=>{const sc=$('#scene'),lg=$('#logo3d'),N=26;
-for(let i=N;i>=0;i--){const m=new Image();m.src='assets/mb-mark.png';m.alt='';m.style.transform=`translateZ(${-i*1.7}px)`;if(i)m.style.filter=`brightness(${i==N?.8:.5+(1-i/N)*.2})`;lg.append(m)}
+for(let i=N;i>=0;i--){const m=new Image();m.src='assets/mb-mark.webp';m.alt='';m.style.transform=`translateZ(${-i*1.7}px)`;if(i)m.style.filter=`brightness(${i==N?.8:.5+(1-i/N)*.2})`;lg.append(m)}
 const sh=add(lg,'div','','');sh.id='shine';
 let ry=-24,rx=8,vy=0,mx=0,my=0,down=null,far=0,t=0;
 sc.onpointerdown=e=>{down=e.clientX;far=0;vy=0};
@@ -85,7 +85,7 @@ wrap.innerHTML='<div class="sw-track"></div><div class="sw-nav"><button type="bu
 const track=wrap.firstChild,dots=wrap.querySelector('.sw-dots'),[prev,next]=wrap.querySelectorAll('button');
 track.append(mag.querySelector('.cover').cloneNode(true));
 [...mag.querySelectorAll('.list li')].forEach((li,i)=>{const [head,tags]=art[i],c=document.createElement('div');c.className='cover t'+i;
-c.innerHTML=`<div class="paper" aria-hidden="true"><b class="pm">${li.querySelector('svg').outerHTML}</b><p class="ph1"><mark>${head}</mark></p>${tags.map(x=>`<u>${x}</u>`).join('')}</div><div class="cover-txt"><small>${li.querySelector('small').innerHTML}</small><h3>${li.querySelector('h3').innerHTML}</h3><span>Segera hadir</span></div>`;const o=li.querySelector('.ov');if(o){const im=document.createElement('img');im.className='cimg';im.alt='';im.src=o.getAttribute('href').replace('.html','.jpg');c.querySelector('.paper').replaceWith(im);c.prepend(o.cloneNode());c.querySelector('.cover-txt span').textContent='Baca artikel →'}track.append(c)});
+c.innerHTML=`<div class="paper" aria-hidden="true"><b class="pm">${li.querySelector('svg').outerHTML}</b><p class="ph1"><mark>${head}</mark></p>${tags.map(x=>`<u>${x}</u>`).join('')}</div><div class="cover-txt"><small>${li.querySelector('small').innerHTML}</small><h3>${li.querySelector('h3').innerHTML}</h3><span>Segera hadir</span></div>`;const o=li.querySelector('.ov');if(o){const im=document.createElement('img');im.className='cimg';im.alt='';im.src=o.getAttribute('href').replace('.html','.webp');c.querySelector('.paper').replaceWith(im);c.prepend(o.cloneNode());c.querySelector('.cover-txt span').textContent='Baca artikel →'}track.append(c)});
 mag.after(wrap);
 const cards=[...track.children];let cur=0;
 const go=i=>{const c=cards[Math.max(0,Math.min(cards.length-1,i))];track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'})};
